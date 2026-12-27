@@ -1,0 +1,53 @@
+{
+  "name": "hydrascope",
+  "version": "0.1.0",
+  "description": "Send one research task to several AI chats and keep every answer as Markdown.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox --mv3",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox --mv3",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "lint:firefox": "addons-linter dist/firefox-mv3",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "dexie": "^4.4.7",
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/turndown": "^5.0.6",
+    "@wxt-dev/module-react": "^1.2.2",
+    "addons-linter": "^10.18.0",
+    "eslint": "^10.17.0",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.66.1",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

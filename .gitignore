@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.output/
+.wxt/
+*.log
+.DS_Store
+.env*
+.claude/
+docs/research/
+docs/superpowers/
+.playwright-mcp/
+test-results/
