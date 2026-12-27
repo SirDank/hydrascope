@@ -18,11 +18,16 @@ been tried on its own by script.
 Not tried live: paid accounts, Firefox.
 
 Sites added on 2026-12-27 (free accounts, chat mode). Each answered one question through the installed extension, which then
-deleted the chat. Follow-ups were tried with the page code only, with the tab hidden. Stop was not tried.
+deleted the chat. Follow-ups were tried with the page code only, with the tab hidden.
 
 - Grok: free accounts have the models Fast and Build (for code, so never picked). There is no DeepSearch switch.
 - Mistral: its chat is at `/work`. In a hidden tab its stop button stays after the answer, so *Rewrite* being enabled is what
   says that it finished.
+- Long answers and Stop (a 2500 word essay, through the extension, tab hidden). Grok: *Cancel* stopped it mid-sentence; left
+  alone, the whole answer was saved, although the hidden page had drawn only its first line. Mistral: its hidden page froze on
+  "Thinking" after the site had finished, so the card never ended. Showing the tab wakes it, which now happens by itself.
+  Its message limit was not noticed either; now the card says when it ends. Still to try on Mistral, once messages are
+  available: Stop, and a long answer to its end.
 - Qwen: paused, not in the extension. Signing in did not work. Seen while signed out, at `chat.qwen.ai`: the box is
   `textarea.message-input-textarea`, the model button `[aria-label="Select Model"]`, the mode button
   `[aria-label="Select Mode"]`. Messages, sending and delete were not seen.

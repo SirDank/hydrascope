@@ -39,6 +39,8 @@ export interface ProviderConfig {
   /** Highest (or wanted) thinking level: open `button` or the model menu, then click the first label that exists or drag `slider` to its end. */
   effort?: { button: string[]; choose: RegExp[]; slider?: boolean };
   signIn: { selectors: string[]; text: RegExp };
+  /** Where it says that a limit is reached, if nothing about that spot says so. */
+  notice?: string[];
   /** Its page can get stuck without an answer that the site has finished. A reload shows it, or shows that the chat was never saved. */
   stalls?: boolean;
   /** It stops drawing an answer while its tab is hidden. */
@@ -222,6 +224,8 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     id: 'mistral',
     name: 'Mistral',
     home: 'https://chat.mistral.ai/work',
+    stalls: true,
+    sleeps: true,
     // Not /work/temporary-chat.
     chatPath: /^\/work\/[0-9a-f]{8}-[0-9a-f-]+$/,
     defaultMode: 'chat',
@@ -232,7 +236,9 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     // An answer can come in several parts, so read what holds them all.
     reply: ['[data-message-author-role="assistant"] [dir="auto"]:has([data-message-part-type="answer"])', '[data-message-author-role="assistant"]'],
     user: ['[data-message-author-role="user"]'],
-    strip: ['[data-state]:has(> button [data-testid="harness-steps-summary"])'],
+    // The steps, then the buttons and the time below the message.
+    strip: ['[data-state]:has(> button [data-testid="harness-steps-summary"])', 'div:has(> div > button[aria-label="Rewrite"])'],
+    notice: ['[data-chat-shell-bottom-slot] div:has(> p + p)'],
     model: { button: ['button[aria-label="Choose model"]'], option: MENU_OPTION },
     signIn: { selectors: ['a[href^="/login"]'], text: SIGN_IN },
     chatMenu: [],

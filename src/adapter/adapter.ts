@@ -17,11 +17,11 @@ const CAPTCHA = [
 const NOTICES = '[role="alert"],[role="status"],[class*="toast" i],[class*="banner" i],[class*="limit" i],[class*="error" i],[class*="input-bar" i]';
 const DIALOGS = '[role="dialog"],[role="alertdialog"],[data-testid*="dialog" i]';
 const LIMIT =
-  /(reached|hit|exceeded|used up|out of)[^.\n]{0,40}\b(limit|quota|credits)\b|\b(limit|quota|credits)\b[^.\n]{0,20}(reached|exceeded|used up)|no [^.\n]{0,20}(research(es)?|credits) (left|remaining)|too many requests|次数已用完|达到.{0,6}上限/i;
+  /(reached|hit|exceeded|used up|out of)[^.\n]{0,40}\b(limit|quota|credits)\b|\b(limit|quota|credits)\b[^.\n]{0,20}(reached|exceeded|used up)|no [^.\n]{0,20}(research(es)?|credits) (left|remaining)|used (all )?your messages|too many requests|次数已用完|达到.{0,6}上限/i;
 const FAILURE =
   /something went wrong|error (occurred|generating)|encounter(ed|ing) an error|hard time fulfilling your request|(model|server|service)[^.\n]{0,30}(unavailable|not available|overloaded|is busy|at capacity)|failed to (generate|respond)|network error|服务器繁忙/i;
 const QUOTA = /\b(\d+)\s+(deep research(?:es)?|research(?:es)?|queries|messages|uses)?\s*(left|remaining)\b/i;
-const RESET = /(?:try again|resets?|refresh(?:es)?|available again|come back)\s+(?:at|after|in|on)\s+([^.\n]{2,40})/i;
+const RESET = /(?:try again|resets?|refresh(?:es)?|available again|come back|unlocks?)\s+(?:at|after|in|on)\s+([^.(\n]{2,40})/i;
 
 const SIDEBAR = 'nav,aside,[class*="sidebar" i],[class*="history" i]';
 const MENU = '[role="menu"],[role="listbox"],[role="menuitem"],[role="menuitemradio"],[role="menuitemcheckbox"],[role="option"]';
@@ -99,7 +99,7 @@ function signInOf(p: ProviderConfig): HTMLElement | undefined {
 function notices(p: ProviderConfig, replies: HTMLElement[]): string[] {
   const composer = first(p.composer);
   // A dialog answers what was just done, so it comes before a banner that is always there.
-  return [...document.querySelectorAll(DIALOGS), ...document.querySelectorAll(NOTICES)]
+  return [...document.querySelectorAll(DIALOGS), ...document.querySelectorAll([NOTICES, ...(p.notice ?? [])].join())]
     .filter((el) => visible(el) && !(composer && el.contains(composer)) && !replies.some((r) => r.contains(el) || el.contains(r)))
     .map((el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim())
     .filter((t) => t.length > 0 && t.length < 400);
@@ -209,7 +209,7 @@ export function snapshot(p: ProviderConfig): Snapshot {
     plan: !!plan && !disabled(plan),
     quota,
     limitMessage,
-    resetAt: limitMessage && messages.filter((m) => LIMIT.test(m)).map((m) => m.match(RESET)?.[1]).find(Boolean),
+    resetAt: limitMessage && messages.filter((m) => LIMIT.test(m)).map((m) => m.match(RESET)?.[1]?.trim()).find(Boolean),
     errorMessage,
     frame: reportFrame(p),
     reportClosed: !!report && !report.body,

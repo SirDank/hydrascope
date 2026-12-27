@@ -540,10 +540,13 @@ describe('orchestrator', () => {
     expect(stuck.visits).toEqual(['https://gemini.google.com/app/1']);
     expect(stuck.turn.state).toBe('needs_attention');
   });
-  it('soon shows a hidden Z.ai tab whose answer has stalled, less and less often', async () => {
-    await app.startRun({ prompt: 'Task', providers: ['zai'] });
+  it.each([
+    ['zai', 'https://chat.z.ai/c/1'],
+    ['mistral', 'https://chat.mistral.ai/work/b9dc8808-aacf-4a7e-adb3-e2d7284fbbe3'],
+  ] as const)('soon shows a hidden %s tab whose answer has stalled, less and less often', async (id, url) => {
+    await app.startRun({ prompt: 'Task', providers: [id] });
     await ticks(1);
-    page().url = 'https://chat.z.ai/c/1';
+    page().url = url;
     page().over = { generating: true, replyMarkdown: '', hidden: true };
     const glance = vi.spyOn(host, 'glance');
     const navigate = vi.spyOn(host, 'navigate');
