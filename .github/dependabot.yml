@@ -5,8 +5,10 @@ updates:
     schedule:
       interval: quarterly
     groups:
+      # Major versions come one by one, so a blocked one does not hold up the rest.
       npm:
         patterns: ['*']
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:

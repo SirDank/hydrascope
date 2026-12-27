@@ -224,7 +224,12 @@ function page(sites) {
   draw();
 }
 
-export const fakeSite = () => `<!doctype html><meta charset="utf-8"><title>Fake provider</title>
+// The test browser reports every tab as visible. Real background tabs are hidden, and sites behave differently there,
+// so `document.hidden` follows the active tab, both for the page and for the extension's own script in it.
+// The page sets it before anything else: from outside it can come too late on a slow machine.
+export const HIDDEN = `Object.defineProperty(document, 'hidden', { configurable: true, get: () => document.documentElement?.dataset.active !== '1' })`;
+
+export const fakeSite = () => `<!doctype html><meta charset="utf-8"><title>Fake provider</title><script>${HIDDEN}</script>
 <body><nav><button>Deep research on Mad Max</button><button>Search</button><ul id="history"></ul></nav><main id="thread"></main><div id="bar"></div>
 <script>(${page.toString()})(${JSON.stringify(SITES)});</script>`;
 

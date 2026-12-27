@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
 import { chromium } from 'playwright';
-import { fakeFrame, fakeSite } from './fake.mjs';
+import { fakeFrame, fakeSite, HIDDEN } from './fake.mjs';
 
 const SITES = 8;
 const extension = resolve('dist/chrome-mv3');
@@ -36,10 +36,6 @@ const context = await chromium.launchPersistentContext(await mkdtemp(join(tmpdir
   ],
   ignoreHTTPSErrors: true,
 });
-// The test browser reports every tab as visible. Real background tabs are hidden, and sites behave differently there,
-// so `document.hidden` follows the active tab, both for the page and for the extension's own script in it.
-const HIDDEN = `Object.defineProperty(document, 'hidden', { configurable: true, get: () => document.documentElement?.dataset.active !== '1' })`;
-await context.addInitScript(HIDDEN);
 context.on('page', async (page) => {
   const session = await context.newCDPSession(page);
   session.on('Runtime.executionContextCreated', ({ context: world }) => {
