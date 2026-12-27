@@ -25,7 +25,12 @@ It never sees your password, solves no captchas, and has no server or telemetry.
 
 It asks for access to the eight sites and to `web-sandbox.oaiusercontent.com`, where ChatGPT shows its deep research reports.
 
-## Install from source
+## Install
+
+Download the zip for your browser from [Releases](https://github.com/SirDank/hydrascope/releases) and unpack it, then load it
+as described below. Or build it yourself.
+
+## Build from source
 
 Needs Node 22.
 

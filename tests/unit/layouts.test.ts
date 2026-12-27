@@ -404,7 +404,7 @@ describe('the best model, by what each menu says', () => {
     ['Claude', 'claude', [[PLAIN, 'Fable 5.2', 'Requires usage credits', 'For your toughest challenges', 'Buy credits'], [RADIO, 'Opus 5.6', 'For complex work and everyday tasks'], [RADIO, 'Sonnet 5.6', 'Most efficient for simpler tasks'], [RADIO, 'Haiku 5.5', 'Fastest for quick answers'], [PLAIN, 'Effort', 'Medium'], [PLAIN, 'More models']], 'Opus 5.6'],
     ['Claude with credits', 'claude', [[RADIO, 'Fable 5.2', 'For your toughest challenges'], [RADIO, 'Opus 5.6', 'For complex work and everyday tasks']], 'Fable 5.2'],
     ['Kimi', 'kimi', [[RADIO, 'K3.1 Pro', 'Complex tasks and professional work, all-around flagship'], [RADIO, 'K3.2 Flash', 'More efficient for everyday tasks'], [RADIO, 'Instant', 'Fast chat, quick replies'], [PLAIN, 'More models'], [PLAIN, 'Thinking effort', 'High']], 'K3.1 Pro'],
-    ['free Grok', 'grok', [[CHECK, 'Fast'], [CHECK, 'Build'], [CHECK, 'Auto', LOCKED], [CHECK, 'Expert', LOCKED], [CHECK, 'Heavy', LOCKED], [PLAIN, 'Premium for ₹99', 'Unlock extended capabilities']], 'Fast'],
+    ['free Grok', 'grok', [[CHECK, 'Fast'], [CHECK, 'Build'], [CHECK, 'Auto', LOCKED], [CHECK, 'Expert', LOCKED], [CHECK, 'Heavy', LOCKED], [PLAIN, 'Premium', 'Unlock extended capabilities']], 'Fast'],
     ['paid Grok', 'grok', [[CHECK, 'Fast'], [CHECK, 'Build'], [CHECK, 'Auto'], [CHECK, 'Expert'], [CHECK, 'Heavy']], 'Heavy'],
     ['Mistral', 'mistral', [[PLAIN, 'Fast', 'Get answers fast'], [PLAIN, 'Think', 'Handle complex tasks'], [PLAIN, 'Upgrade'], [PLAIN, 'Mistral 5 Flash', 'Preview'], [PLAIN, 'Mistral Large 4'], [PLAIN, 'GLM 5.3'], [PLAIN, 'Managed by Mistral']], 'Think'],
   ];
