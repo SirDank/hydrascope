@@ -594,6 +594,8 @@ export async function stop(p: ProviderConfig): Promise<ActionResult> {
   const frame = reportFrame(p);
   // Just after a send, the button may not be there yet.
   const button = await waitFor(() => first(p.stop), frame ? 0 : 3000);
+  // A frozen page keeps it switched off.
+  if (button && disabled(button)) return { ok: false, error: 'Stop button is off.', frame };
   if (button) click(button);
   return { ok: true, frame };
 }

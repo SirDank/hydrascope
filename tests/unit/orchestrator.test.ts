@@ -59,6 +59,7 @@ class FakeHost implements Host {
       const model = this.models.find((m) => !c.request.failedModels.includes(m));
       return (model ? { ok: true, model, effort: 'max', warnings: [] } : { ok: false, error: 'none', warnings: [] }) as T;
     }
+    if (c.cmd === 'stop' && this.stopOff) return { ok: false } as T;
     this.log.push(c.cmd === 'send' ? `send:${c.text.split('\n')[0]}` : c.cmd);
     if (c.cmd === 'send') {
       if (!this.accept) return { ok: false, error: 'refused' } as T;
@@ -70,6 +71,8 @@ class FakeHost implements Host {
     return { ok: true } as T;
   }
   async focus() {}
+  /** A frozen page: its stop button is off until the tab is shown. */
+  stopOff = false;
   glances = 0;
   /** What showing the tab changes on the page. */
   onGlance?: (page: FakePage) => void;
@@ -564,6 +567,18 @@ describe('orchestrator', () => {
     await ticks(20);
     expect((await turns())[0]!.state).toBe('done');
     expect(sends()).toHaveLength(1);
+  });
+  it.each([[true, 1], [false, 0]])('Cancel: with the stop button off while hidden = %s, shows the tab %i times', async (off, times) => {
+    await app.startRun({ prompt: 'Task', providers: ['chatgpt'] });
+    await ticks(1);
+    page().over = { generating: true, replyMarkdown: '', hidden: true };
+    await ticks(2);
+    host.stopOff = off;
+    host.onGlance = () => (host.stopOff = false);
+    const before = host.glances;
+    await app.cancel((await turns())[0]!.id);
+    expect(host.log.filter((l) => l === 'stop')).toHaveLength(1);
+    expect(host.glances - before).toBe(times);
   });
   describe('a Gemini chat whose answer never shows', () => {
     /** The answer shows from reload number `freeAt` on. */

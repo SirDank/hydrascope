@@ -191,7 +191,9 @@ export class Orchestrator {
       const ours = showsPrompt(snap.userTexts, turn.text);
       if (job.chatUrl ? !samePage(snap.url, job.chatUrl) : !ours && snap.userTexts.some(Boolean)) return;
       if (stop) {
-        await this.host.command(tabId, { cmd: 'stop' }).catch(() => {});
+        const press = async () => (await this.host.command<ActionResult>(tabId, { cmd: 'stop' }).catch(() => undefined))?.ok !== false;
+        // Off while its page is frozen, as on Mistral. In view it wakes up.
+        if (!(await press())) await this.host.glance(tabId, press);
         stop = false;
       }
       if (job.chatUrl) return;

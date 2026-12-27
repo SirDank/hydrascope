@@ -26,8 +26,9 @@ deleted the chat. Follow-ups were tried with the page code only, with the tab hi
 - Long answers and Stop (a 2500 word essay, through the extension, tab hidden). Grok: *Cancel* stopped it mid-sentence; left
   alone, the whole answer was saved, although the hidden page had drawn only its first line. Mistral: its hidden page froze on
   "Thinking" after the site had finished, so the card never ended. Showing the tab wakes it, which now happens by itself.
-  Its message limit was not noticed either; now the card says when it ends. Still to try on Mistral, once messages are
-  available: Stop, and a long answer to its end.
+  Its message limit was not noticed either; now the card says when it ends. With those fixes the whole essay was saved after
+  106 seconds. *Cancel* stopped another mid-sentence. While the page is frozen its stop button is off, so Hydrascope shows
+  the tab to press it: a third one, cancelled after 4 seconds, wrote nothing more.
 - Qwen: paused, not in the extension. Signing in did not work. Seen while signed out, at `chat.qwen.ai`: the box is
   `textarea.message-input-textarea`, the model button `[aria-label="Select Model"]`, the mode button
   `[aria-label="Select Mode"]`. Messages, sending and delete were not seen.
