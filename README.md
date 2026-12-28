@@ -14,9 +14,9 @@
 
 </div>
 
-[![A short film: one question splits into eight strands, one for each AI site, and each comes back as a saved answer](docs/video/hydrascope.webp)](docs/video/hydrascope.mp4)
+![A short film: one question splits into eight strands, one for each AI site, and each comes back as a saved answer](docs/video/hydrascope.webp)
 
-<div align="center"><sub><a href="docs/video/hydrascope.mp4">Watch with sound</a> (28 seconds)</sub></div>
+<p align="center"><sub><a href="https://github.com/SirDank/hydrascope/raw/main/docs/video/hydrascope.mp4">Download the film with sound</a> (28 seconds, 8.8 MB)</sub></p>
 
 Hydrascope is a browser extension. You write a research task once, and it sends it to Gemini, ChatGPT, Claude, Z.ai, Kimi,
 DeepSeek, Grok and Mistral through the accounts you are already signed in to. It watches them work and collects the answers
