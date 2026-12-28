@@ -16,6 +16,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "node tests/e2e/run.mjs",
+    "screenshots": "node tests/e2e/screenshots.mjs",
     "lint:firefox": "addons-linter dist/firefox-mv3",
     "postinstall": "wxt prepare"
   },
